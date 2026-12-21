@@ -159,6 +159,52 @@ header nav button:first-child{display:inline-block}
  .showcase .project-copy{width:41vw;max-height:calc(100dvh - 154px);align-self:center}
  .showcase .project-copy h2{font-size:21px;margin-top:6px}
 }
+
+/* Navigazione e leggibilità */
+body{font-size:18px;color:#211f1b}
+header nav{gap:10px;font-size:clamp(18px,1.08vw,21px)}
+header nav button,header nav button:first-child{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ padding:0 clamp(16px,1.4vw,30px);min-height:46px;line-height:1.2;
+ white-space:nowrap;font-weight:600;letter-spacing:-.012em;
+ border:1px solid #c9c3b8;border-radius:28px;background:#f3f0e9;
+ transition:background-color .2s,border-color .2s
+}
+header nav button[aria-current="page"]{background:#e8e2d6;border-color:#aaa18f}
+header nav button[aria-current="page"]:before{margin:0;width:7px;height:7px}
+header nav button:hover{background:#e5ded1;border-color:#a89f90;text-decoration:none}
+header nav button:focus-visible{outline:2px solid #514738;outline-offset:3px}
+footer,.views,.filters,.meta,#grid .caption small,#grid:not(.list) .caption small{
+ font-size:clamp(16px,1vw,20px);font-weight:500;line-height:1.35
+}
+footer,.filters{font-size:clamp(18px,1.05vw,21px)}
+.filters{flex-wrap:wrap;row-gap:14px}
+#grid:not(.list) .caption h2,.list .caption h2{
+ font-size:clamp(22px,1.5vw,32px);line-height:1.14;font-weight:600;letter-spacing:-.028em
+}
+#grid .caption{flex-wrap:wrap}
+.project-copy{font-size:clamp(18px,1.16vw,23px)}
+.project-copy small,.sheet span,.ribbon-controls{font-size:16px}
+.bio p:not(:first-child){font-size:clamp(18px,1.4vw,26px)}
+@media(max-width:750px){
+ header nav{font-size:16px;gap:7px}
+ header nav button,header nav button:first-child{min-height:44px;padding:0 14px}
+ footer,.filters,.views,.meta,#grid:not(.list) .caption small,.project-copy small{font-size:16px}
+ .project-copy{font-size:17px}
+ .ribbon-controls{font-size:14px}
+}
+@media(max-width:610px){
+ header{height:auto;flex-wrap:wrap;padding:14px 0;gap:12px}
+ header .brand{font-size:25px}
+ header nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ header nav button,header nav button:first-child{padding:0 3px;gap:5px}
+ footer .strip{width:clamp(32px,12vw,70px)}
+}
+@media(max-width:365px){
+ header nav{font-size:15px;gap:4px}
+ footer{font-size:15px}
+ footer .strip{display:none}
+}
 </style>
 <header><div class="brand">Sandro Torrisi</div><nav><button aria-current="page" onclick="filter(0)">Progetti</button><button onclick="info(0)">Profilo</button><button onclick="info(1)">Contatti ↗</button></nav></header>
 <main><div class="tools"><div class="filters"></div><div class="views" role="group" aria-label="Vista dei progetti"><button onclick="layout(0)">Plastici</button><button onclick="layout(1)">Elenco</button></div></div><div id="grid" role="group" aria-label="Progetti"></div></main>
