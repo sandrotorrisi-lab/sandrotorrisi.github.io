@@ -205,6 +205,12 @@ footer,.filters{font-size:clamp(18px,1.05vw,21px)}
  footer{font-size:15px}
  footer .strip{display:none}
 }
+
+/* Maiuscoletto dell’intestazione */
+header .brand,header nav button{font-variant-caps:small-caps}
+header .brand{letter-spacing:-.012em}
+header nav button,header nav button:first-child{letter-spacing:.025em}
+@media(max-width:365px){header nav button,header nav button:first-child{letter-spacing:0}}
 </style>
 <header><div class="brand">Sandro Torrisi</div><nav><button aria-current="page" onclick="filter(0)">Progetti</button><button onclick="info(0)">Profilo</button><button onclick="info(1)">Contatti ↗</button></nav></header>
 <main><div class="tools"><div class="filters"></div><div class="views" role="group" aria-label="Vista dei progetti"><button onclick="layout(0)">Plastici</button><button onclick="layout(1)">Elenco</button></div></div><div id="grid" role="group" aria-label="Progetti"></div></main>
