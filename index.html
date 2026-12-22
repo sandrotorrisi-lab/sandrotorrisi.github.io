@@ -253,10 +253,34 @@ header nav button,header nav button:first-child{letter-spacing:.025em}
  .tools button{padding:0 5px}
  .tools .views button{min-width:100px}
 }
+
+/* Contrasto dei controlli pastello nei browser mobili con tema scuro automatico */
+@media (max-width:750px), (pointer:coarse) and (max-width:960px){
+ @media (forced-colors:none){
+  .tools .filter:not(:first-child){--pastel:color-mix(in srgb,var(--dot) 30%,#f8f6f1)}
+  .tools button.active,.tools .filter.active:not(:first-child){--pastel:color-mix(in srgb,var(--selected) 53%,#f8f6f1)}
+  .tools button:is(.filter:not(:first-child),.active){
+   color-scheme:only light;
+   color:#000;
+   background-image:linear-gradient(var(--pastel),var(--pastel))
+  }
+  .tools button:is(.filter:not(:first-child),.active) .tool-label{
+   color:#000;-webkit-text-fill-color:#000;filter:brightness(0);text-shadow:none
+  }
+ }
+}
 </style>
 <header><div class="brand">Sandro Torrisi</div><nav><button aria-current="page" onclick="filter(0)">Progetti</button><button onclick="info(0)">Profilo</button><button onclick="info(1)">Contatti ↗</button></nav></header>
 <main><div class="tools"><div class="filters"></div><div class="views" role="group" aria-label="Vista dei progetti"><button onclick="layout(0)">Plastici</button><button onclick="layout(1)">Elenco</button></div></div><div id="grid" role="group" aria-label="Progetti"></div></main>
 <footer><span>© Sandro Torrisi</span><div class="strip"></div><span>Catania, Italia</span></footer>
 <dialog id="detail" aria-labelledby="heading"></dialog>
 <dialog id="viewer" aria-label="Tavola a schermo intero"><div class="viewerbar"><span id="label"></span><div><a id="pdf" target="_blank" rel="noopener" hidden>PDF ↗</a><button id="full" aria-label="Schermo intero" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button><button class="close" aria-label="Chiudi tavola" onclick="viewer.close()">×</button></div></div><div id="stage"><img id="board" draggable="false"></div><div class="viewerbar"><div><button aria-label="Precedente" onclick="turn(-1)">←</button><span id="counter"></span><button aria-label="Successiva" onclick="turn(1)">→</button></div><div><button aria-label="Riduci" onclick="zoom(.7)">−</button><button id="fit" onclick="resetZoom()">Adatta</button><button aria-label="Ingrandisci" onclick="zoom(1.5)">+</button></div></div></dialog>
-<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="tones"></defs></svg><script src="sizes.js"></script><script src="app.js"></script></html>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="tones"></defs></svg><script src="sizes.js"></script><script src="app.js"></script><script>
+/* Isola il colore delle scritte dallo sfondo del pulsante. */
+document.querySelectorAll('.tools button').forEach(button=>{
+ const label=document.createElement('span')
+ label.className='tool-label'
+ label.textContent=button.textContent
+ button.replaceChildren(label)
+})
+</script></html>
