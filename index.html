@@ -275,7 +275,7 @@ header nav button,header nav button:first-child{letter-spacing:.025em}
 <footer><span>© Sandro Torrisi</span><div class="strip"></div><span>Catania, Italia</span></footer>
 <dialog id="detail" aria-labelledby="heading"></dialog>
 <dialog id="viewer" aria-label="Tavola a schermo intero"><div class="viewerbar"><span id="label"></span><div><a id="pdf" target="_blank" rel="noopener" hidden>PDF ↗</a><button id="full" aria-label="Schermo intero" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button><button class="close" aria-label="Chiudi tavola" onclick="viewer.close()">×</button></div></div><div id="stage"><img id="board" draggable="false"></div><div class="viewerbar"><div><button aria-label="Precedente" onclick="turn(-1)">←</button><span id="counter"></span><button aria-label="Successiva" onclick="turn(1)">→</button></div><div><button aria-label="Riduci" onclick="zoom(.7)">−</button><button id="fit" onclick="resetZoom()">Adatta</button><button aria-label="Ingrandisci" onclick="zoom(1.5)">+</button></div></div></dialog>
-<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="tones"></defs></svg><script src="sizes.js"></script><script src="app.js"></script><script>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="tones"></defs></svg><script src="sizes.js"></script><script src="app.js?v=d05d59d025"></script><script>
 /* Isola il colore delle scritte dallo sfondo del pulsante. */
 document.querySelectorAll('.tools button').forEach(button=>{
  const label=document.createElement('span')
